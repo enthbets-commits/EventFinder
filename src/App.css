@@ -2,43 +2,144 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  }
+}
 
 html {
-font-size: 16px;
+  font-size: 16px;
 }
 
 body {
-font-family: Arial, sans-serif;
-background-color: #f5f5f5;
-min-width: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  min-width: 0;
 }
 
 .app {
-min-height: 100vh;
-width: 100%;
-overflow-wrap: anywhere;
+  min-height: 100vh;
+  width: 100%;
+  overflow-wrap: anywhere;
 }
 
 img {
-max-width: 100%;
-height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
-/* Keep form controls from overflowing */
 input,
 select,
 textarea,
 button {
-max-width: 100%;
-font: inherit;
+  max-width: 100%;
+  font: inherit;
 }
 
-/* Make keyboard focus visible */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-outline: 3px solid #3498db;
-outline-offset: 3px;
+  outline: 3px solid #3498db;
+  outline-offset: 3px;
+}
+
+/* Authentication Pages */
+
+.auth-container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #222;
+  text-align: center;
+}
+
+.auth-card > p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card label {
+  font-weight: bold;
+  color: #333;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.auth-card input:focus {
+  border-color: #3498db;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 13px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.auth-card button:hover:not(:disabled) {
+  background-color: #287db5;
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-card a:hover {
+  text-decoration: underline;
+}
+
+.auth-error {
+  color: #d93025;
+  background: #fdecea;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 24px;
+  }
 }
